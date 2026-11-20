@@ -72,16 +72,29 @@ def create_enrollment(data: EnrollmentIn, db: SessionDep):
     return services.enroll(db, data.course_id, data.student_id)
 
 
-@app.get("/enrollments", response_model=list[EnrollmentDetail])
-def list_enrollments(db: SessionDep):
-    stmt = (
+def enrollment_details():
+    return (
         select(Enrollment.id, Enrollment.course_id, Enrollment.student_id,
                Enrollment.enrolled_at, Course.title.label("course_title"),
                Student.name.label("student_name"))
         .join(Enrollment.course).join(Enrollment.student).order_by(Enrollment.id)
     )
-    return db.execute(stmt).mappings().all()
 
+@app.get("/enrollments", response_model=list[EnrollmentDetail])
+def list_enrollments(db: SessionDep):
+    return db.execute(enrollment_details()).mappings().all()
+
+@app.get("/students/{student_id}", response_model=StudentOut)
+def get_student(student_id: int, db: SessionDep):
+    student = db.get(Student, student_id)
+    if student is None:
+        raise services.ServiceError("STUDENT_NOT_FOUND", "Student not found")
+    return student
+
+@app.get("/students/{student_id}/enrollments", response_model=list[EnrollmentDetail])
+def list_student_enrollments(student_id: int, db: SessionDep):
+    stmt = enrollment_details().where(Enrollment.student_id == student_id)
+    return db.execute(stmt).mappings().all()
 
 @app.get("/stats/courses", response_model=list[CourseStats])
 def course_stats(db: SessionDep):
