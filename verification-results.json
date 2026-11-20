@@ -1,0 +1,729 @@
+{
+  "rest_checks": "5/5; 404 and 405 Problem Details also passed",
+  "my_courses": {
+    "status": 200,
+    "sql": 3,
+    "body": {
+      "data": {
+        "student": {
+          "name": "Daniyar Bekov",
+          "enrollments": [
+            {
+              "id": "3",
+              "course": {
+                "title": "Modern Frontend: React & Next.js",
+                "credits": 5,
+                "level": "intermediate"
+              }
+            },
+            {
+              "id": "4",
+              "course": {
+                "title": "Backend Foundations: FastAPI",
+                "credits": 5,
+                "level": "intermediate"
+              }
+            },
+            {
+              "id": "5",
+              "course": {
+                "title": "AI/LLM Integration",
+                "credits": 5,
+                "level": "beginner"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "mutations": "successful enroll, duplicate rejection, and atomic like passed",
+  "experiment_1": {
+    "status": 200,
+    "sql": 0,
+    "body": {
+      "data": null,
+      "errors": [
+        {
+          "message": "Cannot query field 'titel' on type 'Course'. Did you mean 'title', 'level', or 'likes'?",
+          "locations": [
+            {
+              "line": 1,
+              "column": 29
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "experiment_2": {
+    "broken": {
+      "status": 200,
+      "sql": 2,
+      "body": {
+        "data": null,
+        "errors": [
+          {
+            "message": "Cannot return null for non-nullable field Query.course.",
+            "locations": [
+              {
+                "line": 1,
+                "column": 38
+              }
+            ],
+            "path": [
+              "b"
+            ]
+          }
+        ]
+      }
+    },
+    "fixed": {
+      "status": 200,
+      "sql": 2,
+      "body": {
+        "data": {
+          "a": {
+            "title": "API Design: REST vs GraphQL"
+          },
+          "b": null
+        }
+      }
+    }
+  },
+  "experiment_3": {
+    "status": 400,
+    "body": "mutations are not allowed when using GET"
+  },
+  "experiment_4": {
+    "3 students": {
+      "before": [
+        7,
+        7
+      ],
+      "after": [
+        3,
+        3
+      ]
+    },
+    "20 students": {
+      "before": [
+        27,
+        24
+      ],
+      "after": [
+        3,
+        3
+      ]
+    }
+  },
+  "experiment_5": {
+    "status": 200,
+    "sql": 2,
+    "body": {
+      "data": null,
+      "errors": [
+        {
+          "message": "Received wrong number of results in dataloader, expected: 3, received: 6",
+          "locations": [
+            {
+              "line": 1,
+              "column": 19
+            }
+          ],
+          "path": [
+            "students",
+            0,
+            "enrollments"
+          ]
+        }
+      ]
+    }
+  },
+  "experiment_6": {
+    "before": [
+      {
+        "status": 200,
+        "sql": 3,
+        "body": {
+          "data": {
+            "student": {
+              "enrollments": [
+                {
+                  "student": {
+                    "enrollments": [
+                      {
+                        "student": {
+                          "enrollments": [
+                            {
+                              "id": "3"
+                            },
+                            {
+                              "id": "4"
+                            },
+                            {
+                              "id": "5"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "student": {
+                          "enrollments": [
+                            {
+                              "id": "3"
+                            },
+                            {
+                              "id": "4"
+                            },
+                            {
+                              "id": "5"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "student": {
+                          "enrollments": [
+                            {
+                              "id": "3"
+                            },
+                            {
+                              "id": "4"
+                            },
+                            {
+                              "id": "5"
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "student": {
+                    "enrollments": [
+                      {
+                        "student": {
+                          "enrollments": [
+                            {
+                              "id": "3"
+                            },
+                            {
+                              "id": "4"
+                            },
+                            {
+                              "id": "5"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "student": {
+                          "enrollments": [
+                            {
+                              "id": "3"
+                            },
+                            {
+                              "id": "4"
+                            },
+                            {
+                              "id": "5"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "student": {
+                          "enrollments": [
+                            {
+                              "id": "3"
+                            },
+                            {
+                              "id": "4"
+                            },
+                            {
+                              "id": "5"
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "student": {
+                    "enrollments": [
+                      {
+                        "student": {
+                          "enrollments": [
+                            {
+                              "id": "3"
+                            },
+                            {
+                              "id": "4"
+                            },
+                            {
+                              "id": "5"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "student": {
+                          "enrollments": [
+                            {
+                              "id": "3"
+                            },
+                            {
+                              "id": "4"
+                            },
+                            {
+                              "id": "5"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "student": {
+                          "enrollments": [
+                            {
+                              "id": "3"
+                            },
+                            {
+                              "id": "4"
+                            },
+                            {
+                              "id": "5"
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "status": 200,
+        "sql": 12,
+        "body": {
+          "data": {
+            "a0": {
+              "title": "API Design: REST vs GraphQL"
+            },
+            "a1": {
+              "title": "API Design: REST vs GraphQL"
+            },
+            "a2": {
+              "title": "API Design: REST vs GraphQL"
+            },
+            "a3": {
+              "title": "API Design: REST vs GraphQL"
+            },
+            "a4": {
+              "title": "API Design: REST vs GraphQL"
+            },
+            "a5": {
+              "title": "API Design: REST vs GraphQL"
+            },
+            "a6": {
+              "title": "API Design: REST vs GraphQL"
+            },
+            "a7": {
+              "title": "API Design: REST vs GraphQL"
+            },
+            "a8": {
+              "title": "API Design: REST vs GraphQL"
+            },
+            "a9": {
+              "title": "API Design: REST vs GraphQL"
+            },
+            "a10": {
+              "title": "API Design: REST vs GraphQL"
+            },
+            "a11": {
+              "title": "API Design: REST vs GraphQL"
+            }
+          }
+        }
+      },
+      {
+        "status": 200,
+        "sql": 1,
+        "body": {
+          "data": null,
+          "errors": [
+            {
+              "message": "(psycopg.errors.InvalidRowCountInLimitClause) LIMIT must not be negative\n[SQL: SELECT courses.id, courses.title, courses.description, courses.credits, courses.is_elective, courses.likes, courses.level \nFROM courses ORDER BY courses.likes DESC, courses.id \n LIMIT %(param_1)s::INTEGER]\n[parameters: {'param_1': -1}]\n(Background on this error at: https://sqlalche.me/e/20/9h9h)",
+              "locations": [
+                {
+                  "line": 1,
+                  "column": 3
+                }
+              ],
+              "path": [
+                "courses"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "status": 200,
+        "sql": 0,
+        "body": {
+          "data": {
+            "student": null
+          },
+          "errors": [
+            {
+              "message": "invalid literal for int() with base 10: 'abc'",
+              "locations": [
+                {
+                  "line": 1,
+                  "column": 3
+                }
+              ],
+              "path": [
+                "student"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "status": 200,
+        "sql": 1,
+        "body": {
+          "data": {
+            "student": null
+          },
+          "errors": [
+            {
+              "message": "(psycopg.errors.NumericValueOutOfRange) bigint out of range\n[SQL: SELECT students.id AS students_id, students.name AS students_name, students.email AS students_email \nFROM students \nWHERE students.id = %(pk_1)s::BIGINT]\n[parameters: {'pk_1': 99999999999999999999}]\n(Background on this error at: https://sqlalche.me/e/20/9h9h)",
+              "locations": [
+                {
+                  "line": 1,
+                  "column": 3
+                }
+              ],
+              "path": [
+                "student"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "status": 200,
+        "sql": 0,
+        "body": {
+          "data": {
+            "__schema": {
+              "queryType": {
+                "name": "Query"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "after": [
+      {
+        "status": 200,
+        "sql": 0,
+        "body": {
+          "data": null,
+          "errors": [
+            {
+              "message": "'Cycle' exceeds maximum operation depth of 5",
+              "locations": [
+                {
+                  "line": 1,
+                  "column": 93
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "status": 200,
+        "sql": 0,
+        "body": {
+          "data": null,
+          "errors": [
+            {
+              "message": "12 aliases found. Allowed: 10"
+            }
+          ]
+        }
+      },
+      {
+        "status": 200,
+        "sql": 0,
+        "body": {
+          "data": null,
+          "errors": [
+            {
+              "message": "limit must be between 1 and 100",
+              "locations": [
+                {
+                  "line": 1,
+                  "column": 3
+                }
+              ],
+              "path": [
+                "courses"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "status": 200,
+        "sql": 0,
+        "body": {
+          "data": {
+            "student": null
+          },
+          "errors": [
+            {
+              "message": "Invalid ID: 'abc'",
+              "locations": [
+                {
+                  "line": 1,
+                  "column": 3
+                }
+              ],
+              "path": [
+                "student"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "status": 200,
+        "sql": 1,
+        "body": {
+          "data": {
+            "student": null
+          },
+          "errors": [
+            {
+              "message": "Unexpected error.",
+              "locations": [
+                {
+                  "line": 1,
+                  "column": 3
+                }
+              ],
+              "path": [
+                "student"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "status": 200,
+        "sql": 0,
+        "body": {
+          "data": {
+            "__schema": {
+              "queryType": {
+                "name": "Query"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "flood": {
+    "before": {
+      "status": 200,
+      "sql": 12,
+      "body": {
+        "data": {
+          "a0": {
+            "course": {
+              "likes": 12
+            }
+          },
+          "a1": {
+            "course": {
+              "likes": 13
+            }
+          },
+          "a2": {
+            "course": {
+              "likes": 14
+            }
+          },
+          "a3": {
+            "course": {
+              "likes": 15
+            }
+          },
+          "a4": {
+            "course": {
+              "likes": 16
+            }
+          },
+          "a5": {
+            "course": {
+              "likes": 17
+            }
+          },
+          "a6": {
+            "course": {
+              "likes": 18
+            }
+          },
+          "a7": {
+            "course": {
+              "likes": 19
+            }
+          },
+          "a8": {
+            "course": {
+              "likes": 20
+            }
+          },
+          "a9": {
+            "course": {
+              "likes": 21
+            }
+          },
+          "a10": {
+            "course": {
+              "likes": 22
+            }
+          },
+          "a11": {
+            "course": {
+              "likes": 23
+            }
+          }
+        }
+      }
+    },
+    "after": {
+      "status": 200,
+      "sql": 0,
+      "body": {
+        "data": null,
+        "errors": [
+          {
+            "message": "12 aliases found. Allowed: 10"
+          }
+        ]
+      }
+    }
+  },
+  "experiment_7": {
+    "introspection": {
+      "status": 200,
+      "sql": 0,
+      "body": {
+        "data": null,
+        "errors": [
+          {
+            "message": "GraphQL introspection has been disabled, but the requested query contained the field '__schema'.",
+            "locations": [
+              {
+                "line": 1,
+                "column": 3
+              }
+            ]
+          },
+          {
+            "message": "GraphQL introspection has been disabled, but the requested query contained the field 'queryType'.",
+            "locations": [
+              {
+                "line": 1,
+                "column": 14
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "normal": {
+      "status": 200,
+      "sql": 3,
+      "body": {
+        "data": {
+          "student": {
+            "name": "Daniyar Bekov",
+            "enrollments": [
+              {
+                "id": "3",
+                "course": {
+                  "title": "Modern Frontend: React & Next.js",
+                  "credits": 5,
+                  "level": "intermediate"
+                }
+              },
+              {
+                "id": "4",
+                "course": {
+                  "title": "Backend Foundations: FastAPI",
+                  "credits": 5,
+                  "level": "intermediate"
+                }
+              },
+              {
+                "id": "5",
+                "course": {
+                  "title": "AI/LLM Integration",
+                  "credits": 5,
+                  "level": "beginner"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "hint": {
+      "status": 200,
+      "sql": 0,
+      "body": {
+        "data": null,
+        "errors": [
+          {
+            "message": "Cannot query field 'titel' on type 'Course'. Did you mean 'title', 'level', or 'likes'?",
+            "locations": [
+              {
+                "line": 1,
+                "column": 26
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "extra_checks": "loader key order, absent keys, duplicate keys, eight parallel request counters passed",
+  "measurement": {
+    "REST": {
+      "requests": 5,
+      "rounds": 2,
+      "bytes": 1145,
+      "sql": 5
+    },
+    "GraphQL": {
+      "requests": 1,
+      "rounds": 1,
+      "bytes": 339,
+      "sql": 3
+    }
+  }
+}

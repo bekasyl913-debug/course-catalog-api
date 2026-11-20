@@ -150,8 +150,8 @@ class Mutation:
             row = services.enroll(info.context.db, input.course_id, parse_id(input.student_id))
         except services.ServiceError as err:
             return EnrollPayload(user_errors=as_user_errors(err))
-        info.context.enrollments_of_course.clear(input.course_id)
-        info.context.enrollments_of_student.clear(int(input.student_id))
+        info.context.enrollments_of_course.clear_all()
+        info.context.enrollments_of_student.clear_all()
         return EnrollPayload(enrollment=row)
 
     @strawberry.mutation
@@ -160,7 +160,7 @@ class Mutation:
             row = services.like_course(info.context.db, id)
         except services.ServiceError as err:
             return LikePayload(user_errors=as_user_errors(err))
-        info.context.course.clear(id)
+        info.context.course.clear_all()
         return LikePayload(course=row)
 
 # Factories create fresh extension state for each request.
@@ -173,3 +173,4 @@ if not settings.graphql_introspection:
     extensions.append(DisableIntrospection)
 schema = strawberry.Schema(query=Query, mutation=Mutation, extensions=extensions)
 graphql_app = GraphQLRouter(schema, context_getter=get_context)
+
