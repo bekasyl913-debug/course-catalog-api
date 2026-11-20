@@ -1,6 +1,6 @@
 import httpx
 
-URL = "http://localhost:8000/graphql"
+URL = "http://127.0.0.1:8000/graphql"
 
 
 def enroll(course_id: str, student_id: str) -> str:
@@ -24,7 +24,7 @@ CASES = [
      lambda d: d["data"]["course"]["title"], "API Design: REST vs GraphQL"),
     ('course(id: "nope")', '{ course(id: "nope") { title } }',
      lambda d: str(d["data"]["course"]), "None"),
-    ("student(id: 2) → courses", "{ student(id: 2) { enrollments { course { id } } } }",
+    ("student(id: 2) -> courses", "{ student(id: 2) { enrollments { course { id } } } }",
      lambda d: str(len(d["data"]["student"]["enrollments"])), "3"),
     ("enroll twice", enroll("ai-integration", "3"),
      lambda d: d["data"]["enroll"]["userErrors"][0]["code"], "ALREADY_ENROLLED"),
@@ -47,3 +47,5 @@ for title, query, pick, expected in CASES:
     failed += not ok
     print(f"{'ok  ' if ok else 'FAIL'} {title:<25} {actual}")
 print(f"{len(CASES) - failed} of {len(CASES)} as expected")
+
+raise SystemExit(1 if failed else 0)

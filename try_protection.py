@@ -1,6 +1,6 @@
 import httpx
 
-URL = "http://localhost:8000/graphql"
+URL = "http://127.0.0.1:8000/graphql"
 
 CYCLE = """query Cycle {
   student(id: 2) {

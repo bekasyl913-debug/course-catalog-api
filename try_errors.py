@@ -1,6 +1,6 @@
 import httpx
 
-BASE = "http://localhost:8000"
+BASE = "http://127.0.0.1:8000"
 
 # (description, path, request body, expected status, expected error type or None)
 CASES = [
@@ -26,3 +26,5 @@ for title, path, body, status, slug in CASES:
     content_type = response.headers["content-type"]
     print(f"{mark} {title:<20} {response.status_code}  {content_type:<25} {kind}")
 print(f"{len(CASES) - failed} of {len(CASES)} as expected")
+
+raise SystemExit(1 if failed else 0)

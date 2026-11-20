@@ -1,14 +1,14 @@
 import httpx
 
-URL = "http://localhost:8000/graphql"
+URL = "http://127.0.0.1:8000/graphql"
 
 QUERIES = [
     (
-        "students → enrollments → course",
+        "students -> enrollments -> course",
         "{ students { name enrollments { course { title } } } }",
     ),
     (
-        "enrollments → course, student",
+        "enrollments -> course, student",
         "{ enrollments { id course { title } student { name } } }",
     ),
 ]

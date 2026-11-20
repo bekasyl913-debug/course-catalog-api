@@ -1,6 +1,6 @@
 import httpx
 
-URL = "http://localhost:8000/graphql"
+URL = "http://127.0.0.1:8000/graphql"
 
 # twelve likeCourse mutations in one request: aliases a1 … a12
 operations = " ".join(

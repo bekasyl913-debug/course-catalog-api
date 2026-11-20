@@ -2,7 +2,7 @@ import asyncio
 
 import httpx
 
-API = "http://localhost:8000"
+API = "http://127.0.0.1:8000"
 STUDENT = 2
 
 MY_COURSES = """
