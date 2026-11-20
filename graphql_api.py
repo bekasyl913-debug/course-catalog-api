@@ -1,3 +1,5 @@
+from collections import defaultdict
+from strawberry.dataloader import DataLoader
 from datetime import datetime
 from typing import Annotated
 import services
@@ -10,10 +12,27 @@ from strawberry.types import Info
 from db import get_db
 from models import Course, Student, Enrollment
 
+def batch_loader(db: Session, column, many: bool = False) -> DataLoader:
+    """One result per key, in key order; absent relations are [] or None."""
+    model = column.class_
+    async def load(keys: list) -> list:
+        rows = db.scalars(select(model).where(column.in_(keys)).order_by(model.id)).all()
+        groups = defaultdict(list)
+        for row in rows:
+            groups[getattr(row, column.key)].append(row)
+        if many:
+            return [groups[key] for key in keys]
+        return [groups[key][0] if groups[key] else None for key in keys]
+    return DataLoader(load_fn=load)
+
 class Context(BaseContext):
     def __init__(self, db: Session):
         super().__init__()
         self.db = db
+        self.course = batch_loader(db, Course.id)
+        self.student = batch_loader(db, Student.id)
+        self.enrollments_of_course = batch_loader(db, Enrollment.course_id, many=True)
+        self.enrollments_of_student = batch_loader(db, Enrollment.student_id, many=True)
 
 def get_context(db: Annotated[Session, Depends(get_db)]) -> Context:
     return Context(db)
@@ -27,21 +46,33 @@ class CourseType:
     is_elective: bool
     likes: int
     level: str
-    enrollments: list["EnrollmentType"]
+    @strawberry.field
+    async def enrollments(self, info: Info) -> list["EnrollmentType"]:
+        return await info.context.enrollments_of_course.load(self.id)
 
 @strawberry.type(name="Student")
 class StudentType:
     id: strawberry.ID
     name: str
     email: str
-    enrollments: list["EnrollmentType"]
+    @strawberry.field
+    async def enrollments(self, info: Info) -> list["EnrollmentType"]:
+        return await info.context.enrollments_of_student.load(int(self.id))
 
 @strawberry.type(name="Enrollment")
 class EnrollmentType:
     id: strawberry.ID
     enrolled_at: datetime
-    course: CourseType
-    student: StudentType
+    course_id: strawberry.Private[str]
+    student_id: strawberry.Private[int]
+
+    @strawberry.field
+    async def course(self, info: Info) -> CourseType:
+        return await info.context.course.load(self.course_id)
+
+    @strawberry.field
+    async def student(self, info: Info) -> StudentType:
+        return await info.context.student.load(self.student_id)
 
 @strawberry.type
 class Query:
@@ -99,6 +130,8 @@ class Mutation:
             row = services.enroll(info.context.db, input.course_id, int(input.student_id))
         except services.ServiceError as err:
             return EnrollPayload(user_errors=as_user_errors(err))
+        info.context.enrollments_of_course.clear(input.course_id)
+        info.context.enrollments_of_student.clear(int(input.student_id))
         return EnrollPayload(enrollment=row)
 
     @strawberry.mutation
@@ -107,6 +140,7 @@ class Mutation:
             row = services.like_course(info.context.db, id)
         except services.ServiceError as err:
             return LikePayload(user_errors=as_user_errors(err))
+        info.context.course.clear(id)
         return LikePayload(course=row)
 
 schema = strawberry.Schema(query=Query, mutation=Mutation)
