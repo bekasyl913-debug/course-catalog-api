@@ -4,3 +4,7 @@ psycopg[binary]
 alembic
 pydantic>=2.11
 pydantic-settings
+
+strawberry-graphql[fastapi]>=0.323.2
+httpx
+pytest
