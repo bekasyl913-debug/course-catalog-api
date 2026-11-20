@@ -1,3 +1,4 @@
+from datetime import datetime
 from typing import Annotated
 import strawberry
 from fastapi import Depends
@@ -25,6 +26,21 @@ class CourseType:
     is_elective: bool
     likes: int
     level: str
+    enrollments: list["EnrollmentType"]
+
+@strawberry.type(name="Student")
+class StudentType:
+    id: strawberry.ID
+    name: str
+    email: str
+    enrollments: list["EnrollmentType"]
+
+@strawberry.type(name="Enrollment")
+class EnrollmentType:
+    id: strawberry.ID
+    enrolled_at: datetime
+    course: CourseType
+    student: StudentType
 
 @strawberry.type
 class Query:
@@ -38,6 +54,18 @@ class Query:
     @strawberry.field
     def course(self, info: Info, id: strawberry.ID) -> CourseType | None:
         return info.context.db.get(Course, id)
+
+    @strawberry.field
+    def students(self, info: Info, limit: int = 20) -> list[StudentType]:
+        return info.context.db.scalars(select(Student).order_by(Student.id).limit(limit)).all()
+
+    @strawberry.field
+    def student(self, info: Info, id: strawberry.ID) -> StudentType | None:
+        return info.context.db.get(Student, int(id))
+
+    @strawberry.field
+    def enrollments(self, info: Info, limit: int = 20) -> list[EnrollmentType]:
+        return info.context.db.scalars(select(Enrollment).order_by(Enrollment.id).limit(limit)).all()
 
 schema = strawberry.Schema(query=Query)
 graphql_app = GraphQLRouter(schema, context_getter=get_context)
