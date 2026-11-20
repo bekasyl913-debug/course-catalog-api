@@ -1,4 +1,5 @@
 from graphql_api import graphql_app
+import counter
 import problem
 import services
 from typing import Annotated
@@ -17,6 +18,7 @@ from schemas import (
 
 app = FastAPI(title="Course Catalog API")
 problem.install(app)
+counter.install(app)
 app.include_router(graphql_app, prefix="/graphql")
 app.add_middleware(
     CORSMiddleware, allow_origins=["http://localhost:3000"],
